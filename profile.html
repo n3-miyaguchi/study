@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miyaguchi — Profile</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #000;
+      --white: #fff;
+      --gray-100: #f5f5f5;
+      --gray-300: #ccc;
+      --gray-500: #888;
+      --gray-700: #444;
+      --gray-900: #111;
+      --accent: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative;
+      background: var(--black);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gray-500);
+      font-weight: 300;
+      font-size: 0.45em;
+      letter-spacing: 0.05em;
+      margin-top: 12px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--gray-300);
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      right: 48px;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gray-500);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .about-body {
+      color: var(--gray-300);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+
+    .info-table tr {
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .info-table tr:last-child {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .info-table td {
+      padding: 18px 0;
+      font-size: 0.9rem;
+    }
+
+    .info-table td:first-child {
+      color: var(--gray-500);
+      width: 130px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: #0a0a0a;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .skill-card {
+      background: #0a0a0a;
+      padding: 40px 32px;
+      transition: background 0.3s;
+    }
+
+    .skill-card:hover {
+      background: #1a1a1a;
+    }
+
+    .skill-card .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+    }
+
+    /* ── HOBBIES ── */
+    .hobbies-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .hobby-item {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hobby-item:nth-child(odd) {
+      padding-right: 48px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hobby-item:nth-child(even) {
+      padding-left: 48px;
+    }
+
+    .hobby-num {
+      font-size: 0.72rem;
+      color: var(--gray-500);
+      letter-spacing: 0.1em;
+      min-width: 28px;
+    }
+
+    .hobby-icon {
+      font-size: 1.8rem;
+    }
+
+    .hobby-name {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* ── MESSAGE ── */
+    #message {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    #message .section-label {
+      color: #aaa;
+    }
+
+    .message-text {
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 800px;
+      letter-spacing: -0.01em;
+    }
+
+    .message-text strong {
+      font-weight: 700;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px 60px; }
+      section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hobbies-list { grid-template-columns: 1fr; }
+      .hobby-item:nth-child(odd) { padding-right: 0; border-right: none; }
+      .hobby-item:nth-child(even) { padding-left: 0; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Miyaguchi</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#hobbies">Interests</a></li>
+      <li><a href="#message">Message</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Profile / 自己紹介</p>
+    <h1>
+      Miyaguchi
+      <span>Web Developer in Progress</span>
+    </h1>
+    <p class="hero-desc">
+      Webの世界に興味を持ち、日々学習中。<br>
+      コードを書くことが楽しく、新しいことを学ぶのが好きです。
+    </p>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">01 — About</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-title">はじめまして。<br>宮口です。</h2>
+        <table class="info-table">
+          <tr>
+            <td>Name</td>
+            <td>宮口</td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td>miyaguchi@nnn.or.jp</td>
+          </tr>
+          <tr>
+            <td>GitHub</td>
+            <td>n3-miyaguchi</td>
+          </tr>
+          <tr>
+            <td>Location</td>
+            <td>Japan</td>
+          </tr>
+        </table>
+      </div>
+      <div class="about-body">
+        <p>
+          Webの世界に興味を持ち、HTML・CSS・JavaScriptを中心に学習を進めています。
+          GitやGitHubを使ったバージョン管理も習得中です。
+        </p>
+        <br>
+        <p>
+          シンプルで美しいデザインと、読みやすいコードを大切にしています。
+          これからも新しい技術に挑戦し続けます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">02 — Skills</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h3>HTML</h3>
+        <p>セマンティックなマークアップ</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <h3>CSS</h3>
+        <p>レイアウト・アニメーション</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚡</span>
+        <h3>JavaScript</h3>
+        <p>インタラクティブなUI</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🔧</span>
+        <h3>Git / GitHub</h3>
+        <p>バージョン管理・共同開発</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">💡</span>
+        <h3>Web制作</h3>
+        <p>デザインからコーディングまで</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <p class="section-label">03 — Interests</p>
+    <div class="hobbies-list">
+      <div class="hobby-item">
+        <span class="hobby-num">01</span>
+        <span class="hobby-icon">💻</span>
+        <span class="hobby-name">プログラミング</span>
+      </div>
+      <div class="hobby-item">
+        <span class="hobby-num">02</span>
+        <span class="hobby-icon">📚</span>
+        <span class="hobby-name">読書</span>
+      </div>
+      <div class="hobby-item">
+        <span class="hobby-num">03</span>
+        <span class="hobby-icon">🎵</span>
+        <span class="hobby-name">音楽</span>
+      </div>
+      <div class="hobby-item">
+        <span class="hobby-num">04</span>
+        <span class="hobby-icon">🌐</span>
+        <span class="hobby-name">Web制作</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section id="message">
+    <p class="section-label">04 — Message</p>
+    <p class="message-text">
+      <strong>はじめまして。</strong><br>
+      Webの世界に興味を持ち、日々学習中です。<br>
+      コードを書くことが楽しく、<br>
+      新しいことを学ぶのが好きです。<br>
+      よろしくお願いします。
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Miyaguchi</div>
+    <p class="footer-copy">&copy; 2026 Miyaguchi. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
